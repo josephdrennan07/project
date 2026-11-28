@@ -1,11 +1,10 @@
 import csv
 
-
-
 # Main program flow here
 def main():
 
     data = loadCSV()
+    printColumns(data)
 
 
 

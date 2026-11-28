@@ -42,5 +42,15 @@ def generateQuestion(data):
 
         random.shuffle(options)
 
+    elif questionType == "Director":
+         question = f"Who directed '{episode['Title']}"
+
+         answer = episode["Directed by"]
+         
+
+
+    elif questionType == "Writer":
+
+
 if __name__ == "__main__":
     main()
