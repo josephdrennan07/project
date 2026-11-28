@@ -37,7 +37,7 @@ def generateQuestion(data):
         options = loadOptions(data, "Title", answer)
 
     elif questionType == "director":
-         question = f"Who directed '{episode['Title']}"
+         question = f"Who directed '{episode['Title']}'"
 
          answer = episode["Directed by"]
 
@@ -48,7 +48,7 @@ def generateQuestion(data):
 
 
     elif questionType == "writer":
-        question = f"Who wrote '{episode['Title']}"
+        question = f"Who wrote '{episode['Title']}'"
 
         answer = episode["Written by"]
 
