@@ -8,11 +8,13 @@ def main():
 
     generateQuestion(data)
 
+    runQuiz(data)
+
 
 # Function for loading CSV file
 def loadCSV():
     try:
-        with open("breaking_bad.csv", "r", newline="") as file:
+        with open("breaking_bad.csv", "r", newline="",  encoding="cp1252") as file:
 
             reader = csv.DictReader(file)
 
@@ -25,31 +27,87 @@ def loadCSV():
 def generateQuestion(data):
     episode = random.choice(data)
 
-    #questionType = random.choice(["title", "director","writer"])
-    questionType = "title" # for testing [remove this line and uncomment above when finished]
+    # randomises question type
+    questionType = random.choice(["title", "director","writer"])
+
     if questionType == "title":
         question = f"What is the episode title of Season {episode['Season']}, Episode {episode['Episode']}"
 
         answer = episode["Title"]
+        options = loadOptions(data, "Title", answer)
 
-        titles = list(set(row["Title"] for row in data))
-
-        titles.remove(answer)
-
-        options = random.sample(titles, 3)
-
-        options.append(answer)
-
-        random.shuffle(options)
-
-    elif questionType == "Director":
+    elif questionType == "director":
          question = f"Who directed '{episode['Title']}"
 
          answer = episode["Directed by"]
+
+         # Get a List of unique directors
+         options = loadOptions(data, "Directed by", answer)
          
 
 
-    elif questionType == "Writer":
+
+    elif questionType == "writer":
+        question = f"Who wrote '{episode['Title']}"
+
+        answer = episode["Written by"]
+
+        options = loadOptions(data, "Written by", answer)
+   
+    return question, options, answer
+        
+     
+
+
+        
+
+def loadOptions(data, column, answer):
+
+    # Get unique values from column
+    values = list(set(row[column] for row in data))
+
+    # Remove the right answer
+    values.remove(answer)
+
+    # Select three incorrect answers
+    options = random.sample(values, 3)
+
+    # Add correct answer
+    options.append(answer)
+
+    # Randomise answers
+    random.shuffle(options)
+
+    return options
+
+
+def runQuiz(data):
+    score = 0 
+    totalQuestions = 5
+
+    for questionNumber in range(totalQuestions):
+        question, options, answer = generateQuestion(data)
+        print(f"\nQuestion {questionNumber + 1}")
+        print(question)
+
+        for index, option in enumerate(options):
+            print(f"{index + 1}. {option}")
+
+        try:
+            choice = int(input("\nYour answer: "))
+            if choice < 1 or choice > 4:
+                print("Invalid choice")
+                continue
+            if options[choice - 1] == answer:
+                print("Correct!!")
+                score += 1
+            else: 
+                print(f"Wrong answer! The correct answer is: {answer}")
+        except ValueError:
+            print("Please enter a number")
+
+    print("\nQuiz has been completed!")
+    print(f"Your score: {score}/{totalQuestions}")
 
 
 if __name__ == "__main__":
