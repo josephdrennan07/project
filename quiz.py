@@ -15,8 +15,9 @@ def main():
 def loadCSV():
     # Try block checks if file exists
     try:
+        # File in directory so using relative addressing. 
         with open("breaking_bad.csv", "r", newline="",  encoding="cp1252") as file:
-
+            # Converts csv file into a dictionary reader object
             reader = csv.DictReader(file)
 
             # Converts Dict reader to list
@@ -59,10 +60,6 @@ def generateQuestion(data):
         options = loadOptions(data, "Written by", answer)
    
     return question, options, answer
-        
-     
-
-
         
 
 def loadOptions(data, column, answer):
@@ -111,6 +108,7 @@ def runQuiz(data):
         except ValueError:
             print("Please enter a number")
 
+    # End of the quiz display
     print("\nQuiz has been completed!")
     print(f"Your score: {score}/{totalQuestions}")
 
