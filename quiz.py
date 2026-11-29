@@ -13,6 +13,7 @@ def main():
 
 # Function for loading CSV file
 def loadCSV():
+    # Try block checks if file exists
     try:
         with open("breaking_bad.csv", "r", newline="",  encoding="cp1252") as file:
 
@@ -34,6 +35,8 @@ def generateQuestion(data):
         question = f"What is the episode title of Season {episode['Season']}, Episode {episode['Episode']}"
 
         answer = episode["Title"]
+
+        # List of unique episode titles
         options = loadOptions(data, "Title", answer)
 
     elif questionType == "director":
@@ -52,6 +55,7 @@ def generateQuestion(data):
 
         answer = episode["Written by"]
 
+        # list of unique writers
         options = loadOptions(data, "Written by", answer)
    
     return question, options, answer
@@ -80,7 +84,8 @@ def loadOptions(data, column, answer):
 
     return options
 
-
+"""Function that runs the quiz
+keeps track of score and validates user input"""
 def runQuiz(data):
     score = 0 
     totalQuestions = 5
